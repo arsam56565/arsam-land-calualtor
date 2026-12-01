@@ -37,6 +37,22 @@ label{font-size:12px;font-weight:bold;color:#65736b;display:block;margin:0 0 9px
 .note{margin:20px 2px 0;color:#78847d;font-size:12px;line-height:1.6}
 .foot{padding:16px 30px;border-top:1px solid #eeeae1;color:#89938d;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .foot strong{color:#53645a}
+
+.mixed{margin-top:34px;padding-top:27px;border-top:1px solid #eeeae1}
+.mixed h2{font:500 25px/1.2 Georgia,serif;color:var(--green);margin:0 0 8px}
+.mixed-intro{font-size:13px;line-height:1.6;color:#78847d;margin:0 0 20px}
+.mixed-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.mixed-field label{font-size:10px;letter-spacing:.04em;white-space:nowrap}
+.mixed-input{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px 8px;font-size:17px;color:var(--green);outline:none}
+.mixed-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c8a45d22}
+.mixed-output{margin-top:17px;background:var(--green);color:#fff;border-radius:15px;padding:18px 19px}
+.mixed-output label{color:#d6bd86}
+.mixed-output-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.mixed-result{font:500 clamp(25px,4vw,34px)/1.2 Georgia,serif;overflow-wrap:anywhere}
+.mixed-unit{max-width:170px;background:#fff;border:0}
+.mixed-caption{font-size:12px;color:#d3ddd7;margin-top:7px}
+@media(max-width:620px){.mixed-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mixed-field:last-child{grid-column:1/-1}.mixed-output-row{grid-template-columns:1fr}.mixed-unit{max-width:none}}
+
 @media(max-width:560px){body{padding:15px 10px}.hero{padding:23px 20px}.content{padding:22px 19px}.fields{grid-template-columns:1fr 40px 1fr;gap:7px}.swap{width:40px;height:44px}.select{font-size:13px;padding-left:8px}.foot{padding:14px 19px}.amount{font-size:21px}}
 </style>
 </head>
@@ -50,7 +66,7 @@ label{font-size:12px;font-weight:bold;color:#65736b;display:block;margin:0 0 9px
 <header class="hero">
 <div class="eyebrow">Pakistan · Traditional land measurement</div>
 <h1>Land Area Converter</h1>
-<p>Convert between Kanal, Ikkarh, Marla, Square Feet and Sarsai — instantly.</p>
+<p>Convert between Acre, Kanal, Marla, Square Feet and Sarsai — instantly.</p>
 </header>
 <div class="content">
 <label for="amount">ENTER AREA</label>
@@ -60,7 +76,7 @@ label{font-size:12px;font-weight:bold;color:#65736b;display:block;margin:0 0 9px
 <label for="from">FROM</label>
 <select class="select" id="from">
 <option value="kanal">Kanal</option>
-<option value="acre">Ikkarh (Acre)</option>
+<option value="acre">Acre</option>
 <option value="marla">Marla</option>
 <option value="sqft">Square Feet</option>
 <option value="sarsai">Sarsai</option>
@@ -90,14 +106,33 @@ label{font-size:12px;font-weight:bold;color:#65736b;display:block;margin:0 0 9px
 <button data-value="10">10</button>
 <button data-value="20">20</button>
 </div>
-<p class="note">Using the traditional Punjab measurement standard: 1 Ikkarh = 8 Kanal, 1 Kanal = 20 Marla, and 1 Marla = 9 Sarsai. Some housing societies use different Marla sizes; this converter uses 272.25 sq ft per Marla.</p>
+
+<section class="mixed">
+<h2>Mixed Area Calculator</h2>
+<p class="mixed-intro">Enter your land area in any combination of units. The calculator adds them together and converts the total into your required unit.</p>
+<div class="mixed-grid">
+<div class="mixed-field"><label for="mix-acre">ACRE</label><input class="mixed-input" id="mix-acre" type="number" min="0" step="any" placeholder="0" inputmode="decimal"></div>
+<div class="mixed-field"><label for="mix-kanal">KANAL</label><input class="mixed-input" id="mix-kanal" type="number" min="0" step="any" placeholder="0" inputmode="decimal"></div>
+<div class="mixed-field"><label for="mix-marla">MARLA</label><input class="mixed-input" id="mix-marla" type="number" min="0" step="any" placeholder="0" inputmode="decimal"></div>
+<div class="mixed-field"><label for="mix-sarsai">SARSAI</label><input class="mixed-input" id="mix-sarsai" type="number" min="0" step="any" placeholder="0" inputmode="decimal"></div>
+<div class="mixed-field"><label for="mix-sqft">SQUARE FEET</label><input class="mixed-input" id="mix-sqft" type="number" min="0" step="any" placeholder="0" inputmode="decimal"></div>
+</div>
+<div class="mixed-output">
+<div class="mixed-output-row">
+<div><label for="mix-unit">REQUIRED RESULT UNIT</label><div class="mixed-result" id="mix-result" aria-live="polite">0 Kanal</div><div class="mixed-caption" id="mix-detail">Enter values above to calculate the total area.</div></div>
+<select class="select mixed-unit" id="mix-unit"><option value="acre">Acre</option><option value="kanal" selected>Kanal</option><option value="marla">Marla</option><option value="sarsai">Sarsai</option><option value="sqft">Square Feet</option></select>
+</div>
+</div>
+</section>
+
+<p class="note">Using the traditional Punjab measurement standard: 1 Acre = 8 Kanal, 1 Kanal = 20 Marla, and 1 Marla = 9 Sarsai. Some housing societies use different Marla sizes; this converter uses 272.25 sq ft per Marla.</p>
 </div>
 <footer class="foot"><span><strong>Arsam in Finance</strong> · Land measurement tools</span><span>Traditional Punjab standard</span></footer>
 </section>
 </main>
 <script>
 const factors={sqft:1,kanal:5445,acre:43560,marla:272.25,sarsai:30.25};
-const names={sqft:"Square Feet",kanal:"Kanal",acre:"Ikkarh (Acre)",marla:"Marla",sarsai:"Sarsai"};
+const names={sqft:"Square Feet",kanal:"Kanal",acre:"Acre",marla:"Marla",sarsai:"Sarsai"};
 const amount=document.getElementById("amount");
 const from=document.getElementById("from");
 const to=document.getElementById("to");
@@ -106,6 +141,32 @@ const detail=document.getElementById("detail");
 const copy=document.getElementById("copy");
 let copyText="";
 function fmt(n){return new Intl.NumberFormat("en-PK",{maximumFractionDigits:6}).format(n)}
+
+const mixedFactors={acre:43560,kanal:5445,marla:272.25,sarsai:30.25,sqft:1};
+const mixedNames={acre:"Acre",kanal:"Kanal",marla:"Marla",sarsai:"Sarsai",sqft:"Square Feet"};
+const mixedIds=["acre","kanal","marla","sarsai","sqft"];
+const mixedInputs=mixedIds.map(id=>document.getElementById("mix-"+id));
+const mixedUnit=document.getElementById("mix-unit");
+const mixedResult=document.getElementById("mix-result");
+const mixedDetail=document.getElementById("mix-detail");
+function calculateMixed(){
+ let totalSqft=0, hasValue=false;
+ mixedInputs.forEach((input,i)=>{
+  const raw=input.value.trim();
+  if(raw!==""){
+   const n=Number(raw);
+   if(Number.isFinite(n)&&n>=0){totalSqft+=n*mixedFactors[mixedIds[i]];if(n!==0)hasValue=true;}
+  }
+ });
+ const unit=mixedUnit.value;
+ const converted=totalSqft/mixedFactors[unit];
+ mixedResult.textContent=fmt(converted)+" "+mixedNames[unit];
+ mixedDetail.textContent=hasValue?"Combined area: "+fmt(totalSqft)+" Square Feet":"Enter values above to calculate the total area.";
+}
+mixedInputs.forEach(input=>input.addEventListener("input",calculateMixed));
+mixedUnit.addEventListener("change",calculateMixed);
+calculateMixed();
+
 function calculate(){
 const n=Number(amount.value);
 if(amount.value.trim()===""||!Number.isFinite(n)){
